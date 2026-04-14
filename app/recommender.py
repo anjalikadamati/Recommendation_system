@@ -102,6 +102,10 @@ def get_items_by_ids(item_ids):
 
     results = cursor.fetchall()
 
+    for item in results:
+        if 'created_at' in item and item['created_at']:
+            item['created_at'] = item['created_at'].isoformat()
+
     cursor.close()
     conn.close()
 
